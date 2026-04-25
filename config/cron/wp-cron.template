@@ -1,0 +1,9 @@
+# /etc/cron.d/wp-cron-<dbname>
+# wordpress-stack — real cron replacement for WordPress's pseudo-cron
+# Placeholders replaced by install.sh: __WP_DIR__
+
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+# Run every 5 minutes. WordPress only fires due events, so this is cheap.
+*/5 * * * * www-data /usr/local/bin/wp --path=__WP_DIR__ cron event run --due-now --quiet >/dev/null 2>&1
