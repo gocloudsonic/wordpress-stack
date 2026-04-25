@@ -1,0 +1,19 @@
+# /etc/logrotate.d/mariadb
+# wordpress-stack — MariaDB log rotation
+
+/var/log/mysql/*.log {
+    daily
+    missingok
+    rotate 14
+    compress
+    delaycompress
+    notifempty
+    create 0640 mysql adm
+    sharedscripts
+    postrotate
+        if test -x /usr/bin/mysqladmin && \
+           /usr/bin/mysqladmin ping --defaults-file=/etc/mysql/debian.cnf > /dev/null 2>&1; then
+            /usr/bin/mysqladmin --defaults-file=/etc/mysql/debian.cnf flush-logs
+        fi
+    endscript
+}
