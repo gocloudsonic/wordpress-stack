@@ -1,0 +1,7 @@
+# /etc/cron.d/mariadb-backup
+# wordpress-stack — daily MariaDB backup at 03:30
+
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+30 3 * * * root /usr/local/sbin/mariadb-backup.sh
