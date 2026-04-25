@@ -1,0 +1,16 @@
+# /etc/logrotate.d/php-fpm
+# wordpress-stack — PHP-FPM log rotation
+
+/var/log/php-fpm-*.log {
+    daily
+    missingok
+    rotate 14
+    compress
+    delaycompress
+    notifempty
+    create 0640 www-data adm
+    sharedscripts
+    postrotate
+        systemctl reload php8.3-fpm >/dev/null 2>&1 || true
+    endscript
+}
