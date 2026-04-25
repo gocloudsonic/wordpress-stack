@@ -1,0 +1,42 @@
+# /etc/fail2ban/jail.local
+# wordpress-stack — fail2ban jails (only used if USE_FAIL2BAN=yes)
+
+[DEFAULT]
+bantime = 1h
+findtime = 10m
+maxretry = 5
+backend = systemd
+ignoreip = 127.0.0.1/8 ::1
+
+[sshd]
+enabled = true
+port = ssh
+filter = sshd
+maxretry = 3
+
+[nginx-http-auth]
+enabled = true
+filter = nginx-http-auth
+port = http,https
+logpath = /var/log/nginx/error.log
+
+[nginx-bad-request]
+enabled = true
+filter = nginx-bad-request
+port = http,https
+logpath = /var/log/nginx/access.log
+
+[nginx-botsearch]
+enabled = true
+filter = nginx-botsearch
+port = http,https
+logpath = /var/log/nginx/access.log
+
+[wordpress]
+enabled = true
+filter = wordpress
+port = http,https
+logpath = /var/log/nginx/*.access.log
+maxretry = 5
+findtime = 10m
+bantime = 24h
